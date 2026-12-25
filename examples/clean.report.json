@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "observations": 2,
+    "keys": 1,
+    "collisions": 0,
+    "fragmented_requests": 0
+  },
+  "details": {
+    "collisions": [],
+    "fragmentation": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "observations": 3,
+    "keys": 2,
+    "collisions": 1,
+    "fragmented_requests": 1
+  },
+  "details": {
+    "collisions": [
+      {
+        "key": "v1",
+        "request_digests": [
+          "06db41a9657d6deb076783f505b59fe15ec5f21f36860a5088bb1e7f76ea98a4",
+          "1cc5f125c95ec94621b17ead5b8b2b2268f45557c5bf4f746cbde90f48bf8dbf"
+        ]
+      }
+    ],
+    "fragmentation": [
+      {
+        "request_digest": "1cc5f125c95ec94621b17ead5b8b2b2268f45557c5bf4f746cbde90f48bf8dbf",
+        "keys": [
+          "alias",
+          "v1"
+        ]
+      }
+    ]
+  }
+}

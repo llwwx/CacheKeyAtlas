@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "key": "v1",
+      "request": {
+        "model": "a",
+        "prompt": "hi"
+      }
+    },
+    {
+      "key": "v1",
+      "request": {
+        "model": "b",
+        "prompt": "hi"
+      }
+    },
+    {
+      "key": "alias",
+      "request": {
+        "model": "a",
+        "prompt": "hi"
+      }
+    }
+  ]
+}
