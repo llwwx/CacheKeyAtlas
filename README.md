@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="CacheKeyAtlas · Find request aliasing and needless cache fragmentation." width="100%">
+<img src="assets/banner.svg" alt="CacheKeyAtlas · Two different request fingerprints share one cache key" width="100%">
 
-**Find request aliasing and needless cache fragmentation.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Find cache keys that mix distinct requests and locate the differing fields without printing request values.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/CacheKeyAtlas/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A cached summary can surface in the wrong language even though the prompt is unchanged. Group requests by key and inspect **which paths differ**.
 
 ## One minute · Find the omitted cache dimension
 
@@ -30,13 +30,17 @@ python cachekeyatlas.py examples/locale_collision.json --json
 
 For each key, distinct requests are compared to the request with the first sorted digest. `differing_paths` lists the first 20 sorted unique pointers, and `path_count` gives the full count. A missing subtree contributes its root. An empty string means the request itself changed. Values stay out of diagnostics, but key names, paths and digests may still disclose information. Fragmentation alone remains advisory.
 
+<img src="assets/demo.svg" alt="locale_collision.json · CacheKeyAtlas terminal output and exit 1" width="100%">
+
 ## Why CacheKeyAtlas?
 
 - A model revision reuses a stale key.
 - A prompt change disappears from the key.
 - Equivalent requests split across aliases.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · collisions" width="100%">
+<img src="assets/concept.svg" alt="Two different request fingerprints share one cache key" width="100%">
+
+Only `/options/locale` differs in this pair. Decide whether locale belongs in the key before reusing responses across languages.
 
 ## Quick start
 
@@ -53,8 +57,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 cachekeyatlas examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="CacheKeyAtlas terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -139,6 +141,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Equality is based on canonical JSON. The checker cannot infer semantic equivalence or recover omitted fields. Reports omit request bodies but include cache keys and, when requested, differing field paths.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

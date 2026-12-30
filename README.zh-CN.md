@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="CacheKeyAtlas · 发现不同请求复用一个缓存键、相同请求产生多个缓存键" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="CacheKeyAtlas · 两份请求指纹共用一个缓存键" width="100%">
 
-**发现不同请求复用一个缓存键、相同请求产生多个缓存键**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**找出混用不同请求的缓存键，定位差异字段，报告不输出请求值。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/CacheKeyAtlas/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+即使提示内容相同，缓存摘要也可能返回错误的语言。按键归组后，直接核对**哪些请求路径发生了变化**。
 
 ## 一分钟上手 · 找出缓存键遗漏的维度
 
@@ -30,13 +30,17 @@ python cachekeyatlas.py examples/locale_collision.json --json
 
 每个键下的不同请求都与摘要排序第一的请求比较。`differing_paths` 给出排序去重后的前 20 个路径，`path_count` 是总数。整棵子树缺失时只列其根路径，空字符串表示请求根本身变化。诊断不附请求值，但键名、路径和摘要仍可能透露信息。仅有碎片化时继续提示而不判失败。
 
+<img src="assets/demo.zh-CN.svg" alt="locale_collision.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 CacheKeyAtlas
 
 - 新模型沿用旧键。
 - 提示词变化没有体现在键中。
 - 相同请求分散到不同键。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · collisions" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="两份请求指纹共用一个缓存键" width="100%">
+
+这两份请求只有 `/options/locale` 不同。跨语言复用响应之前，应确认是否要把语言区域加入缓存键。
 
 ## 快速开始
 
@@ -53,8 +57,6 @@ cachekeyatlas examples/clean.json --json
 ```bash
 cachekeyatlas examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="CacheKeyAtlas 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -139,6 +141,8 @@ cachekeyatlas [-h] [--version] [--json] input
 比较依据是规范化后的 JSON，无法推断语义等价性或恢复缺失字段。报告省略请求正文，但会列出缓存键。启用解释时还会列出差异字段路径。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
