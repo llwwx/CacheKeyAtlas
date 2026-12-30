@@ -58,7 +58,7 @@ cachekeyatlas examples/flagged.json
 
 ## How it works
 
-Compare actual observed keys against canonical request digests. One key for two distinct requests is unsafe; one canonical request across multiple keys is a reuse opportunity.
+Group requests by observed key, then group keys by the digest of each request after sorting its JSON object keys. One key spanning different requests is a collision and fails the check. Multiple keys for a single request indicate a possible reuse opportunity.
 
 ## Integration
 
@@ -101,7 +101,7 @@ cachekeyatlas examples/clean.json --json > report.json
 
 ## Input and output
 
-records: objects with string key and JSON request. The complete request should include model, tool configuration, prompt, and relevant version identifiers.
+The `records` list needs at least one entry. Each entry pairs a nonempty string `key` with a JSON `request`. Include the model, prompt, tool configuration and relevant versions so that changes to these inputs are visible.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -136,7 +136,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Equality is canonical JSON equality, not semantic equivalence. Never prints request bodies.
+Equality is based on canonical JSON. The checker cannot infer semantic equivalence or recover omitted fields. Reports omit request bodies but include cache keys and, when requested, differing field paths.
 
 ## Development
 

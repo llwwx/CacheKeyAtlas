@@ -58,7 +58,7 @@ cachekeyatlas examples/flagged.json
 
 ## 工作原理
 
-records 每项提供字符串 key 和 JSON 请求 request。把规范化请求与缓存键双向分组。请显式记录模型、提示词和工具版本。
+先按实际缓存键对请求分组，再对 JSON 对象键排序，按请求摘要反向归组。一个键指向不同请求属于冲突，会导致检查失败。同一请求对应多个键则提示可能存在复用机会。
 
 ## 集成示例
 
@@ -101,7 +101,7 @@ cachekeyatlas examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`records` 至少有一项。每项将非空字符串 `key` 与 JSON 值 `request` 配对。请在请求中记录模型、提示词、工具配置及相关版本，才能识别这些输入的变化。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -136,7 +136,7 @@ cachekeyatlas [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-比较基于 JSON 内容，无法推断语义等价性。
+比较依据是规范化后的 JSON，无法推断语义等价性或恢复缺失字段。报告省略请求正文，但会列出缓存键。启用解释时还会列出差异字段路径。
 
 ## 开发验证
 
