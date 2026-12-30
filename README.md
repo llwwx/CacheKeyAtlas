@@ -12,6 +12,24 @@
 
 </div>
 
+## One minute · Find the omitted cache dimension
+
+Two requests use `summary` for different locales. Add `"explain_collisions":true` to see which request fields the key may be missing.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python cachekeyatlas.py examples/locale_collision.json --json
+```
+
+[Input](examples/locale_collision.json) · [Full report](examples/locale_collision.report.json) · Exit `1` · `details.collisions[0].differing_paths`
+
+```json
+["/options/locale"]
+```
+
+For each key, distinct requests are compared to the request with the first sorted digest. `differing_paths` lists the first 20 sorted unique pointers, and `path_count` gives the full count. A missing subtree contributes its root. An empty string means the request itself changed. Values stay out of diagnostics, but key names, paths and digests may still disclose information. Fragmentation alone remains advisory.
+
 ## Why CacheKeyAtlas?
 
 - A model revision reuses a stale key.

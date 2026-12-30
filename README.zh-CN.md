@@ -12,6 +12,24 @@
 
 </div>
 
+## 一分钟上手 · 找出缓存键遗漏的维度
+
+两个请求用同一个 `summary` 缓存键，却选择不同语言。加入 `"explain_collisions":true` 即可定位哪些字段可能被缓存键遗漏。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python cachekeyatlas.py examples/locale_collision.json --json
+```
+
+[完整输入](examples/locale_collision.json) · [完整报告](examples/locale_collision.report.json) · 退出码 `1` · `details.collisions[0].differing_paths`
+
+```json
+["/options/locale"]
+```
+
+每个键下的不同请求都与摘要排序第一的请求比较。`differing_paths` 给出排序去重后的前 20 个路径，`path_count` 是总数。整棵子树缺失时只列其根路径，空字符串表示请求根本身变化。诊断不附请求值，但键名、路径和摘要仍可能透露信息。仅有碎片化时继续提示而不判失败。
+
 ## 为什么用 CacheKeyAtlas
 
 - 新模型沿用旧键。

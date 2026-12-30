@@ -1,0 +1,25 @@
+{
+  "explain_collisions": true,
+  "records": [
+    {
+      "key": "summary",
+      "request": {
+        "model": "v1",
+        "options": {
+          "locale": "zh"
+        },
+        "prompt": "digest"
+      }
+    },
+    {
+      "key": "summary",
+      "request": {
+        "model": "v1",
+        "options": {
+          "locale": "en"
+        },
+        "prompt": "digest"
+      }
+    }
+  ]
+}
